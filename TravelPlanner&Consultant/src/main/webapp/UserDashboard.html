@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Travel Planner - Travel Request</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            width: 450px;
+            max-width: 90%;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0002;
+        }
+
+        h2 {
+            text-align: center;
+            color: #3730a3;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 12px;
+            background: #4338ca;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #312e81;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Plan Your Trip ✈️</h2>
+
+        <form action="TravelServlet" method="post">
+
+            <label>Your Name</label>
+            <input type="text" name="name" required>
+
+            <label>Destination</label>
+            <input type="text" name="destination"
+                   placeholder="e.g. Goa, Manali" required>
+
+            <label>Number of Travellers</label>
+            <input type="number" name="travellers"
+                   min="1" required>
+
+            <label>Number of Days</label>
+            <input type="number" name="days"
+                   min="1" required>
+
+            <label>Budget (₹)</label>
+            <input type="number" name="budget"
+                   min="1" required>
+
+            <label>Travel Type</label>
+            <select name="travelType" required>
+                <option value="">Select travel type</option>
+                <option value="Adventure">Adventure</option>
+                <option value="Relaxation">Relaxation</option>
+                <option value="Family">Family Trip</option>
+                <option value="Sightseeing">Sightseeing</option>
+            </select>
+
+            <button type="submit">Generate Travel Plan</button>
+            
+          
+        </form>
+    </div>
+</body>
+</html>

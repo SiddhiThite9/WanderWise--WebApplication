@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Your Trip | WanderWise</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f0ff, #e0f7f4);
+            min-height: 100vh;
+            padding: 35px 15px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(15, 40, 75, 0.13);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #102a43, #176b87);
+            padding: 35px 25px;
+            text-align: center;
+            color: white;
+        }
+
+        .travel-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+            margin-bottom: 10px;
+            letter-spacing: 0.3px;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #dbeafe;
+            line-height: 1.6;
+        }
+
+        .form-content {
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #102a43;
+            margin-bottom: 7px;
+        }
+
+        .section-description {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 23px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select {
+            display: block;
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d8e1ec;
+            border-radius: 9px;
+            font-size: 14px;
+            font-family: inherit;
+            color: #1e293b;
+            background: #f8fafc;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #159e9a;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(21, 158, 154, 0.12);
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 8px;
+            background: linear-gradient(135deg, #176b87, #159e9a);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(23, 107, 135, 0.25);
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #176b87;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            color: #159e9a;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 17px;
+            background: #f8fafc;
+            border-top: 1px solid #edf2f7;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .header {
+                padding: 28px 18px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .form-content {
+                padding: 22px 18px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <div class="travel-icon">✈️</div>
+            <h1>Plan Your Perfect Trip</h1>
+            <p>Your next adventure starts here.<br>
+               Tell us your preferences and create your travel plan!</p>
+        </div>
+
+        <div class="form-content">
+
+            <h2 class="section-title">Travel Details</h2>
+            <p class="section-description">
+                Fill in the details below to generate your personalized travel plan.
+            </p>
+
+            <form action="TravelServlet" method="post">
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="destination">Destination</label>
+                    <input
+                        type="text"
+                        id="destination"
+                        name="destination"
+                        placeholder="e.g. Goa, Manali, Dubai"
+                        required>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="travellers">Number of Travellers</label>
+                        <input
+                            type="number"
+                            id="travellers"
+                            name="travellers"
+                            placeholder="e.g. 2"
+                            min="1"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="days">Number of Days</label>
+                        <input
+                            type="number"
+                            id="days"
+                            name="days"
+                            placeholder="e.g. 5"
+                            min="1"
+                            required>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">Total Budget (₹)</label>
+                    <input
+                        type="number"
+                        id="budget"
+                        name="budget"
+                        placeholder="Enter your total budget"
+                        min="1"
+                        step="0.01"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="travelType">Travel Type</label>
+                    <select id="travelType" name="travelType" required>
+                        <option value="" disabled selected>Select your travel style</option>
+                        <option value="Adventure">🏔️ Adventure</option>
+                        <option value="Family">👨‍👩‍👧‍👦 Family Trip</option>
+                        <option value="Relaxation">🏖️ Relaxation</option>
+                        <option value="Sightseeing">🌍 Sightseeing</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Generate My Travel Plan &nbsp; →
+                </button>
+
+            </form>
+
+            <a class="back" href="index.jsp">
+                ← Back to Home
+            </a>
+
+        </div>
+
+        <div class="footer">
+            © WanderWise | Your Journey, Our Passion ✨
+        </div>
+
+    </div>
+
+</body>
+</html>

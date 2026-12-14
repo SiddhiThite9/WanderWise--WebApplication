@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login | WanderWise</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    color: white;
+    background:
+        linear-gradient(110deg,
+        rgba(5, 25, 55, 0.88),
+        rgba(13, 65, 120, 0.50),
+        rgba(5, 25, 55, 0.25)),
+        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* Navigation */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 7%;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #60c5ff;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #60c5ff;
+}
+
+/* Main Layout */
+
+.main {
+    min-height: calc(100vh - 100px);
+    display: grid;
+    grid-template-columns: 1fr 430px;
+    align-items: center;
+    gap: 60px;
+    padding: 30px 7% 60px;
+}
+
+/* Left Content */
+
+.intro {
+    max-width: 600px;
+    animation: slideLeft 0.8s ease;
+}
+
+.intro .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 9px 16px;
+    border-radius: 30px;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.intro h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.intro h1 span {
+    color: #60c5ff;
+}
+
+.intro p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #edf6ff;
+    max-width: 500px;
+}
+
+.features {
+    margin-top: 35px;
+    display: grid;
+    gap: 22px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.feature-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    font-size: 24px;
+    border: 1px solid rgba(255,255,255,0.25);
+}
+
+.feature h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.feature p {
+    font-size: 13px;
+    color: #dbeafe;
+}
+
+/* Login Card */
+
+.login-card {
+    background: rgba(255,255,255,0.97);
+    color: #172554;
+    padding: 38px;
+    border-radius: 22px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.30);
+    animation: slideRight 0.8s ease;
+}
+
+.login-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    font-size: 34px;
+    border-radius: 50%;
+}
+
+.login-card h2 {
+    text-align: center;
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Form */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: #334155;
+}
+
+.input-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dbe3ef;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.input-box:focus-within {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+}
+
+.input-icon {
+    background: #eff6ff;
+    padding: 13px;
+    font-size: 17px;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 14px 12px;
+    font-size: 14px;
+    background: transparent;
+    color: #172554;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0 25px;
+    font-size: 13px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #64748b;
+}
+
+.remember input {
+    width: auto;
+}
+
+.options a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+/* Button */
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(37,99,235,0.3);
+}
+
+/* Portal Selection */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0 18px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.portal-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.portal-btn {
+    padding: 12px 8px;
+    border: 1px solid #dbe3ef;
+    border-radius: 10px;
+    background: white;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.portal-btn.active,
+.portal-btn:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: white;
+}
+
+.register {
+    text-align: center;
+    margin-top: 25px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.register a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #475569;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* Footer */
+
+footer {
+    padding: 18px 7%;
+    font-size: 12px;
+    color: #e2e8f0;
+    background: rgba(5,25,55,0.35);
+}
+
+/* Animations */
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive Design */
+
+@media (max-width: 950px) {
+    .main {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .intro {
+        max-width: 700px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 430px;
+        margin: auto;
+    }
+}
+
+@media (max-width: 500px) {
+    .navbar {
+        padding: 20px;
+    }
+
+    .navbar a {
+        margin-left: 10px;
+        font-size: 13px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .main {
+        padding: 25px 20px 40px;
+    }
+
+    .login-card {
+        padding: 27px 22px;
+    }
+
+    .intro h1 {
+        font-size: 38px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">✈ Wander<span>Wise</span></div>
+
+   
+</nav>
+
+<main class="main">
+
+    <!-- Left Side -->
+
+    <section class="intro">
+
+        <div class="tag">🌍 YOUR NEXT ADVENTURE STARTS HERE</div>
+
+        <h1>
+            Explore the World<br>
+            with <span>WanderWise</span>
+        </h1>
+
+        <p>
+            Discover amazing destinations, book flights, and plan
+            your perfect trip — all in one place.
+            Your next unforgettable journey begins here.
+        </p>
+
+        <div class="features">
+
+            <div class="feature">
+                <div class="feature-icon">✈️</div>
+                <div>
+                    <h3>Book Flights</h3>
+                    <p>Submit and manage your flight booking requests.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🗺️</div>
+                <div>
+                    <h3>Plan Your Travel</h3>
+                    <p>Create a travel plan that suits your budget.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🛡️</div>
+                <div>
+                    <h3>Simple & Convenient</h3>
+                    <p>Keep your travel planning organized in one place.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Right Side: Login Card -->
+
+    <section class="login-card">
+
+        <div class="login-icon">✈</div>
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">
+            Sign in to continue your travel journey
+        </p>
+
+        <form action="LoginServlet" method="post">
+
+            <div class="form-group">
+                <label for="username">Username</label>
+
+                <div class="input-box">
+                    <span class="input-icon">👤</span>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <div class="input-box">
+                    <span class="input-icon">🔒</span>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+                </div>
+            </div>
+
+            <div class="options">
+                <label class="remember">
+                    <input type="checkbox" name="remember">
+                    Remember me
+                </label>
+
+                <a href="#" onclick="alert('Please contact the administrator to reset your password.'); return false;">
+                    Forgot password?
+                </a>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login&nbsp; → 
+            </button>
+
+        </form>
+
+        <div class="divider">PORTAL ACCESS</div>
+
+        <div class="portal-buttons">
+
+            <button
+                type="button"
+                class="portal-btn active"
+                onclick="selectPortal('user', this)">
+                👤 User
+            </button>
+
+            <button
+                type="button"
+                class="portal-btn"
+                onclick="selectPortal('admin', this)">
+                🛡️ Admin
+            </button>
+
+        </div>
+
+      
+
+       
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 WanderWise &nbsp; | &nbsp;
+    Travel Planner & Consultant System
+</footer>
+
+<script>
+function selectPortal(portal, button) {
+
+    document.querySelectorAll(".portal-btn").forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+  
+}
+</script>
+
+</body>
+</html>
